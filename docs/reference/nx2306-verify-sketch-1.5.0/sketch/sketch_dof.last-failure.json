@@ -1,0 +1,63 @@
+{
+  "format": 2,
+  "scenario": "acceptance/sketch/sketch_dof.json",
+  "scenario_sha256": "5ae2345aca444339ba15e46f53a486a1dcca8341012cd220740ab56ef51e48d4",
+  "domain": "sketch",
+  "covers": {
+    "nx_get_sketch": []
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_get_sketch": "b61161c5eed468f686e1621c15b1479fc57986a1c415a7cc0ba0125783dfc2a0"
+  },
+  "recorded": "2026-12-25T17:14:22Z",
+  "passed": false,
+  "checks": 7,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_create_sketch_curves",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 7
+    },
+    {
+      "index": 5,
+      "call": "nx_create_sketch_constraints",
+      "setup": true,
+      "passed": false,
+      "checks": 0,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "unexpected error NX_VERSION_UNSUPPORTED"
+      ]
+    }
+  ]
+}

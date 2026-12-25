@@ -1,0 +1,118 @@
+{
+  "format": 2,
+  "scenario": "acceptance/sketch/sketch_closing_joint.json",
+  "scenario_sha256": "f673d659300c9ed4630578acef2e76be2c00d13654c04b32d78e897a92460b52",
+  "domain": "sketch",
+  "covers": {
+    "nx_create_sketch": [
+      "principal"
+    ],
+    "nx_create_sketch_curves": [
+      "polyline"
+    ],
+    "nx_create_sketch_constraints": [
+      "point_on_curve"
+    ],
+    "nx_create_sketch_dimensions": [
+      "diameter",
+      "radius"
+    ]
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_create_sketch": "b61161c5eed468f686e1621c15b1479fc57986a1c415a7cc0ba0125783dfc2a0",
+    "nx_create_sketch_curves": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a",
+    "nx_create_sketch_constraints": "b13fc0fb0baf0ad6ac00a58fa59d85f157dacd8ab94f7ca359bc8c9046b79091",
+    "nx_create_sketch_dimensions": "b13fc0fb0baf0ad6ac00a58fa59d85f157dacd8ab94f7ca359bc8c9046b79091"
+  },
+  "recorded": "2026-12-25T17:13:14Z",
+  "passed": false,
+  "checks": 15,
+  "failed_checks": 4,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 3,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 4,
+      "call": "nx_create_sketch_curves",
+      "setup": false,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 5,
+      "call": "nx_edit_sketch_curves",
+      "setup": false,
+      "passed": true,
+      "checks": 1
+    },
+    {
+      "index": 6,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "unexpected error NX_VERSION_UNSUPPORTED",
+        "data.constraints.0.residual: missing",
+        "data.constraints.0.at.0: missing"
+      ]
+    },
+    {
+      "index": 7,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 1,
+      "failures": [
+        "data.constraints: contains failed"
+      ]
+    },
+    {
+      "index": 8,
+      "call": "nx_create_sketch_dimensions",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 9,
+      "call": "nx_create_sketch_dimensions",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 10,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    }
+  ]
+}

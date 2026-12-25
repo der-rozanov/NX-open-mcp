@@ -1,0 +1,34 @@
+{
+  "format": 2,
+  "scenario": "acceptance/sketch/check_sketch.json",
+  "scenario_sha256": "dcfe1b8997f246f15e873335a33d4be9ad245420654018a9b099f5a7d9530209",
+  "domain": "sketch",
+  "covers": {
+    "nx_check_sketch": []
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_check_sketch": "b61161c5eed468f686e1621c15b1479fc57986a1c415a7cc0ba0125783dfc2a0"
+  },
+  "recorded": "2026-12-25T17:12:14Z",
+  "passed": false,
+  "checks": 0,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_open_part",
+      "setup": true,
+      "passed": false,
+      "checks": 0,
+      "error": {
+        "code": "NX_VERIFICATION_FAILED",
+        "category": "verification_failed"
+      },
+      "failures": [
+        "unexpected error NX_VERIFICATION_FAILED"
+      ]
+    }
+  ]
+}

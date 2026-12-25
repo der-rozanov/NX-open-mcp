@@ -1,0 +1,233 @@
+{
+  "format": 2,
+  "scenario": "acceptance/sketch/sketch_constraints.json",
+  "scenario_sha256": "9a335f576bda96910df33950487c64fc8ff1cf3a44eaa22ec90c149e5bf78d68",
+  "domain": "sketch",
+  "covers": {
+    "nx_create_sketch_constraints": [
+      "fixed",
+      "horizontal",
+      "vertical",
+      "parallel",
+      "perpendicular",
+      "equal_length",
+      "equal_radius",
+      "concentric",
+      "tangent",
+      "coincident",
+      "midpoint",
+      "point_on_curve",
+      "symmetric"
+    ]
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_create_sketch_constraints": "b13fc0fb0baf0ad6ac00a58fa59d85f157dacd8ab94f7ca359bc8c9046b79091"
+  },
+  "recorded": "2026-12-25T17:13:29Z",
+  "passed": false,
+  "checks": 44,
+  "failed_checks": 39,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_create_sketch_curves",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 20,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "unexpected error NX_VERSION_UNSUPPORTED",
+        "mutation_outcome: equals failed",
+        "data.constraints: missing",
+        "data.constraints.0.residual: missing",
+        "data.constraints.1.residual: missing",
+        "data.constraints.2.residual: missing",
+        "data.constraints.3.residual: missing",
+        "data.constraints.4.residual: missing",
+        "data.constraints.5.residual: missing",
+        "data.constraints.6.residual: missing",
+        "data.constraints.7.residual: missing",
+        "data.constraints.8.residual: missing",
+        "data.constraints.9.residual: missing",
+        "data.constraints.10.residual: missing",
+        "data.constraints.11.residual: missing",
+        "data.constraints.5.drag_status: missing",
+        "data.constraints.9.drag_status: missing",
+        "data.constraints.12.constraints: missing",
+        "data.constraints.13.constraints: missing",
+        "data.constraints.0.constraints.0.kind: missing",
+        "data.status.state: missing"
+      ]
+    },
+    {
+      "index": 5,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 12,
+      "failures": [
+        "data.curves.5.radius: close failed (wanted 3, actual 2.0)",
+        "data.curves.6.center: close failed (wanted [60,0], actual [90.0,5.0])",
+        "data.curves.10.start: close failed (wanted [10,50], actual [12.0,52.0])",
+        "data.curves.14.center: close failed (wanted [120,0], actual [105.0,7.0])",
+        "data.curves.16.start.1: close failed (wanted -20, actual -15.0)",
+        "data.curves.18.start: close failed (wanted [5,-50], actual [4.0,-49.0])",
+        "data.curves.18.end: close failed (wanted [5,-40], actual [4.0,-41.0])",
+        "data.curves.3.length: close failed (wanted 10, actual 6.0)"
+      ]
+    },
+    {
+      "index": 6,
+      "call": "nx_create_sketch_dimensions",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "failures": [
+        "error.category: missing",
+        "mutation_outcome: equals failed"
+      ]
+    },
+    {
+      "index": 7,
+      "call": "nx_list_objects",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 8,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "failures": [
+        "data.curves.20.start: close failed (wanted [200,0], actual [190.0,0.0])"
+      ]
+    },
+    {
+      "index": 9,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.category: equals failed",
+        "mutation_outcome: equals failed"
+      ]
+    },
+    {
+      "index": 10,
+      "call": "nx_list_objects",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 11,
+      "call": "nx_get_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 12,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.field: equals failed"
+      ]
+    },
+    {
+      "index": 13,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 2,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.code: equals failed",
+        "error.field: equals failed"
+      ]
+    },
+    {
+      "index": 14,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 1,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.field: equals failed"
+      ]
+    },
+    {
+      "index": 15,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 1,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.field: equals failed"
+      ]
+    },
+    {
+      "index": 16,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    }
+  ]
+}
