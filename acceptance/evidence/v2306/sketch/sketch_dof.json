@@ -11,10 +11,10 @@
   "sources": {
     "nx_get_sketch": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293"
   },
-  "recorded": "2026-12-25T18:10:55Z",
-  "passed": false,
+  "recorded": "2026-12-25T18:24:11Z",
+  "passed": true,
   "checks": 40,
-  "failed_checks": 7,
+  "failed_checks": 0,
   "steps": [
     {
       "index": 1,
@@ -62,13 +62,8 @@
       "index": 7,
       "call": "nx_get_sketch",
       "setup": false,
-      "passed": false,
-      "checks": 11,
-      "failures": [
-        "data.status.dof: equals failed (wanted 5, actual 7)",
-        "data.curves.1.dof: equals failed (wanted 1, actual 3)",
-        "data.constraints: count failed"
-      ]
+      "passed": true,
+      "checks": 11
     },
     {
       "index": 8,
@@ -88,13 +83,8 @@
       "index": 10,
       "call": "nx_get_sketch",
       "setup": false,
-      "passed": false,
-      "checks": 6,
-      "failures": [
-        "data.status.dof: equals failed",
-        "data.curves.1.dof: missing",
-        "data.curves.3.dof: missing"
-      ]
+      "passed": true,
+      "checks": 6
     },
     {
       "index": 11,
@@ -107,11 +97,8 @@
       "index": 12,
       "call": "nx_get_sketch",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "failures": [
-        "data.status.dof: equals failed"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 13,

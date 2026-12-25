@@ -51,10 +51,10 @@
     "v2306": {
       "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:11:23Z",
+      "recorded": "2026-12-25T18:24:38Z",
       "scenario": "acceptance/sketch/sketch_natural_ops.json",
       "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
-      "source_sha256": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+      "source_sha256": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a",
       "variants": [
         "coincident",
         "fixed",
@@ -93,7 +93,7 @@
     "v2306": {
       "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:11:23Z",
+      "recorded": "2026-12-25T18:24:38Z",
       "scenario": "acceptance/sketch/sketch_natural_ops.json",
       "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
       "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
@@ -119,7 +119,7 @@
     "v2306": {
       "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:11:23Z",
+      "recorded": "2026-12-25T18:24:38Z",
       "scenario": "acceptance/sketch/sketch_natural_ops.json",
       "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
       "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
@@ -187,10 +187,10 @@
     "v2306": {
       "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:11:23Z",
+      "recorded": "2026-12-25T18:24:38Z",
       "scenario": "acceptance/sketch/sketch_natural_ops.json",
       "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
-      "source_sha256": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+      "source_sha256": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a",
       "variants": [
         "diameter",
         "length",
@@ -248,7 +248,7 @@
     "v2306": {
       "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:11:23Z",
+      "recorded": "2026-12-25T18:24:38Z",
       "scenario": "acceptance/sketch/sketch_natural_ops.json",
       "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
       "source_sha256": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a",

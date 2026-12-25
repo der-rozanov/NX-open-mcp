@@ -27,12 +27,12 @@
   "nx_build": "2306.6001",
   "sources": {
     "nx_create_sketch_corner": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
-    "nx_create_sketch_constraints": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
-    "nx_create_sketch_dimensions": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+    "nx_create_sketch_constraints": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a",
+    "nx_create_sketch_dimensions": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a",
     "nx_create_sketch_copy": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
     "nx_create_sketch_projection": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893"
   },
-  "recorded": "2026-12-25T18:12:15Z",
+  "recorded": "2026-12-25T18:25:30Z",
   "passed": false,
   "checks": 88,
   "failed_checks": 1,
