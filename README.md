@@ -57,7 +57,7 @@ git clone https://github.com/der-rozanov/NX-open-mcp.git
 cd NX-open-mcp
 python -m venv .venv
 .venv\Scripts\pip install -e .
-claude mcp add nx -- "$PWD\.venv\Scripts\nx-mcp.exe"
+claude mcp add -s user nx -- "$PWD\.venv\Scripts\nx-mcp.exe"
 ```
 
 Без интернета, если есть копия папки `vendor\wheels`, вместо строк с `venv` и `pip`:
@@ -65,6 +65,10 @@ claude mcp add nx -- "$PWD\.venv\Scripts\nx-mcp.exe"
 ```powershell
 python scripts\offline_env.py create .venv
 ```
+
+Claude Code можно запускать из любой папки. Детали создаются в рабочей папке, по
+умолчанию `C:\Users\<имя>\NX_MCP_WORKSPACE`. Другую папку задаёт переменная
+`NX_MCP_WORKSPACE`, после её смены нужно перезапустить NX и Claude Code.
 
 В NX нажать **Alt+F8** и запустить `nx_app\journals\start.py`. Чтобы мост
 запускался вместе с NX, указать папку `nx_app` в `UGII_USER_DIR`:
