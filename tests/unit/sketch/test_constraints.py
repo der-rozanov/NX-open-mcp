@@ -59,6 +59,25 @@ def test_unsolved_constraint_rolls_back_as_solver_failed():
     assert bad.mutation_outcome == "rolled_back" and sk.constraints == []
 
 
+def test_a_drag_without_a_solver_status_is_checked_on_the_geometry():
+    """NX 2306 has the drag builder but no GetSolverStatus: the residual still decides."""
+    nx = sketch_nx()
+    nx.lacks("DragGeometryBuilder", "GetSolverStatus")
+    sk = nx.sketch(active=True)
+    line = nx.line(sk, (0, 30, 0), (10, 32, 0))
+    ok = _constrain(nx, sk, {"type": "horizontal", "curves": [nx.cref(line)]})
+    assert ok.ok, ok
+    row = ok.data["constraints"][0]
+    assert row["residual"] == 0 and row["drag_status"] == "NotReported"
+
+    other = nx.line(sk, (0, 0, 0), (10, 2, 0))
+    count = len(sk.constraints)
+    sk.solve = lambda: None  # the drag did not satisfy it
+    bad = _constrain(nx, sk, {"type": "vertical", "curves": [nx.cref(other)]})
+    assert bad.error["category"] == "solver_failed" and bad.error["field"] == "/constraints/0"
+    assert bad.mutation_outcome == "rolled_back" and len(sk.constraints) == count
+
+
 def test_relations_move_the_second_curve():
     nx = sketch_nx()
     sk = nx.sketch(active=True)

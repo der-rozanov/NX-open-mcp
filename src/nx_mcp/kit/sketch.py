@@ -860,7 +860,9 @@ def drag(tx, sk, curve, which, target=None):
 
     Without ``target`` the drag has zero length: NX solves every persistent
     constraint (it may still move that point). Returns the drag solver status
-    name (``Updated`` when solved, ``UpdateFailed`` when NX could not solve).
+    name (``Updated`` when solved, ``UpdateFailed`` when NX could not solve), or
+    ``NotReported``: NX 2306 has the drag but no ``GetSolverStatus``. The status only
+    informs; callers verify the solved geometry and the sketch state themselves.
     A solve that made NX delete curves fails (``require_kept``).
     """
     from nx_mcp.kit import builders
@@ -879,10 +881,13 @@ def drag(tx, sk, curve, which, target=None):
         b.InitializeDrag(nx.Point3d(*(float(v) for v in start)))
         relax_found_relations(b)
         b.DragToPoint(nx.Point3d(*(float(v) for v in goal)))
-        raw = b.GetSolverStatus()
+        read_status = getattr(b, "GetSolverStatus", None)
+        raw = read_status() if read_status is not None else None
         b.Commit()
     require_kept(s, kept)
     s.Update()
+    if read_status is None:
+        return "NotReported"
     return enum_name(raw, nx.SketchDragGeometryBuilder.SolverStatus)
 
 
