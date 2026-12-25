@@ -23,8 +23,7 @@ coverage.xml
 htmlcov/
 /scratchpad/
 
-# Internal project documents: fork context, plans, working notes
-/FORK.md
+# Internal project documents: plans, working notes
 /PLAN.md
 /TODO.md
 /NOTES.md
