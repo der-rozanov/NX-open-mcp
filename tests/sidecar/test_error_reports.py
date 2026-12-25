@@ -72,11 +72,24 @@ def test_repeats_are_one_row_with_a_count(tmp_path):
     assert "Part7" not in json.dumps(report)
 
 
-def test_send_without_relay_gives_prefilled_issue_once(tmp_path):
+def test_without_an_address_reports_stay_here(tmp_path, monkeypatch):
+    monkeypatch.delenv(er.REPO_ENV, raising=False)
+    monkeypatch.delenv(er.RELAY_ENV, raising=False)
+    monkeypatch.setattr(er.webbrowser, "open", lambda url: pytest.fail(url))
+    er.set_enabled(True, tmp_path)
+    er.record(tmp_path, "nx_create_extrude", failed())
+    assert er.send(tmp_path) == []
+    assert er.main(["send", "--workspace", str(tmp_path)]) == 1
+    rows = json.loads((tmp_path / er.STORE).read_text())["reports"]
+    assert [row["sent"] for row in rows.values()] == [False]
+
+
+def test_send_without_relay_gives_prefilled_issue_once(tmp_path, monkeypatch):
+    monkeypatch.setenv(er.REPO_ENV, "dept/fork")
     er.set_enabled(True, tmp_path)
     er.record(tmp_path, "nx_create_extrude", failed())
     links = er.send(tmp_path, open_browser=False)
-    assert len(links) == 1 and links[0].startswith(f"https://github.com/{er.REPO}/issues/new?")
+    assert len(links) == 1 and links[0].startswith("https://github.com/dept/fork/issues/new?")
     query = urllib.parse.parse_qs(urllib.parse.urlparse(links[0]).query)
     assert "NX_ERROR" in query["title"][0] and "error-report" in query["labels"][0]
     assert er.send(tmp_path, open_browser=False) == []

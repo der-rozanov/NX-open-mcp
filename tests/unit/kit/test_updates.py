@@ -1,7 +1,26 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from nx_mcp.kit import updates
+
+
+@pytest.fixture(autouse=True)
+def update_repo(monkeypatch):
+    monkeypatch.setenv(updates.REPO_ENV, "dept/fork")
+
+
+def test_without_a_repository_nobody_is_asked(tmp_path, monkeypatch):
+    monkeypatch.delenv(updates.REPO_ENV)
+    monkeypatch.delenv(updates.SWITCH_ENV, raising=False)
+    monkeypatch.setattr(updates, "installed_version", lambda: "1.0.0")
+    target = tmp_path / ".nx-mcp" / updates.CHECK_FILE
+    target.parent.mkdir()
+    target.write_text(json.dumps({"checked_at": 1.0, "latest": "v9.0"}), encoding="utf-8")
+    calls = []
+    assert updates.check(tmp_path, fetch=lambda: calls.append(1)) == {}
+    assert calls == [] and updates.notice(tmp_path) is None
 
 
 def test_newer_compares_release_tags():

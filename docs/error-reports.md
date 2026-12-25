@@ -3,6 +3,9 @@
 NXonaut can tell its maintainer when a tool fails on someone else's NX, so it gets
 better on setups we never tested. It is **off** until the user says yes.
 
+**This fork sends nothing by default:** even when turned on, reports stay on this computer
+until `NXONAUT_REPORT_REPO=<owner>/<repository>` or a relay says where they go.
+
 ## For users
 
 ```powershell
@@ -27,7 +30,7 @@ bridge and rollback faults), not a wrong argument, a missing licence or the engi
 own control. The same fault is one report with a count. Reports wait in
 `<workspace>/.nx-mcp/error-reports.json`, which tools cannot read or change.
 
-Without a relay, `send` opens the issue in the browser: the user sees the text, can edit
+With a repository set and no relay, `send` opens the issue in the browser: the user sees the text, can edit
 it and submits it with their own GitHub account. With a relay, a new report is sent in
 the background as soon as it happens.
 

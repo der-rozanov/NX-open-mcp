@@ -18,6 +18,8 @@ fault repeated a hundred times is one report with a count). With a relay set
 fingerprint is posted to it in the background and the relay files or bumps a GitHub
 issue. Without a relay, ``python -m nx_mcp.error_reports send`` opens a prefilled GitHub
 issue per new report in the browser: the user sees exactly what is sent and submits it.
+This fork has neither set: reports stay on this computer (``list`` shows them) until
+``NXONAUT_REPORT_REPO=<owner>/<repository>`` or a relay names where they go.
 """
 
 from __future__ import annotations
@@ -40,9 +42,10 @@ from pathlib import Path
 from typing import Any
 
 from nx_mcp import __version__
+from nx_mcp.kit import updates
 from nx_mcp.workspace import default_workspace
 
-REPO = "MichaelHaldimann-png/NXonaut"
+REPO_ENV = "NXONAUT_REPORT_REPO"
 # The maintainer's relay (docs/error-reports.md); empty: reports go by browser only.
 RELAY_URL = ""
 ENV = "NXONAUT_ERROR_REPORTS"
@@ -221,6 +224,11 @@ def relay_url() -> str:
     return os.environ.get(RELAY_ENV, "").strip() or RELAY_URL
 
 
+def report_repo() -> str | None:
+    """The GitHub repository whose issues take the reports, or None: they stay local."""
+    return updates.repo(REPO_ENV)
+
+
 def _post_pending(root=None) -> int:
     """POST each unsent report to the relay; returns how many it accepted."""
     url = relay_url()
@@ -270,7 +278,7 @@ def issue_url(report: dict, count: int = 1) -> str:
             "body": "\n".join(lines),
         }  # fmt: skip
     )
-    return f"https://github.com/{REPO}/issues/new?{query}"
+    return f"https://github.com/{report_repo()}/issues/new?{query}"
 
 
 def send(root=None, *, open_browser: bool = True) -> list[str]:
@@ -279,6 +287,8 @@ def send(root=None, *, open_browser: bool = True) -> list[str]:
         return []
     if relay_url():
         _post_pending(root)
+    if report_repo() is None:  # nowhere to file an issue: the reports keep waiting
+        return []
     links = []
     for fingerprint, row in _load(root)["reports"].items():
         if row.get("sent"):
@@ -300,13 +310,13 @@ def ask(root=None, *, answer: str | None = None) -> bool:
         return bool(data.get("enabled"))
     if answer is None:
         print(
-            "NXonaut can send anonymous error reports so it gets better on other NX setups.\n"
-            "Only the tool name, error code, NX's message without names or paths and the\n"
-            "versions are sent. Never part names, file paths, geometry or user names.\n"
+            "NXonaut can keep anonymous error reports on this computer. They are sent only when\n"
+            "a report address is set. They hold the tool name, the error code, NX's message\n"
+            "without names or paths and the versions. Never part names, file paths, geometry or user names.\n"
             "Turn it off any time: python -m nx_mcp.error_reports off"
         )
         try:
-            answer = input("Send anonymous error reports? [y/N] ")
+            answer = input("Keep anonymous error reports? [y/N] ")
         except EOFError:
             answer = ""
     on = answer.strip().casefold() in ON + ("y", "j", "ja")
@@ -334,13 +344,16 @@ def main(argv: list[str] | None = None) -> int:
         rows = _load(root)["reports"].values()
         waiting = sum(not r.get("sent") for r in rows)
         print(f"Error reports: {'on' if enabled(root) else 'off'}; {waiting} waiting; "
-              f"relay: {relay_url() or 'none (browser)'}")  # fmt: skip
+              f"relay: {relay_url() or 'none'}")  # fmt: skip
     elif args.command == "list":
         for row in _load(root)["reports"].values():
             print(json.dumps({**row["report"], "count": row["count"], "sent": row["sent"]}))
     else:
         if not enabled(root):
             print("Error reports are off: python -m nx_mcp.error_reports on")
+            return 1
+        if not relay_url() and report_repo() is None:
+            print(f"Nowhere to send to: set {REPO_ENV} or {RELAY_ENV}. Reports stay here.")
             return 1
         for link in send(root, open_browser=not args.no_browser):
             print(link)

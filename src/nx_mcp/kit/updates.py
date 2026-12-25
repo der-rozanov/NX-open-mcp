@@ -1,6 +1,7 @@
-"""NXonaut's own version, and a notice when a newer release is on GitHub.
+"""NXonaut's own version, and an optional notice when a newer release is on GitHub.
 
-The sidecar asks GitHub for the latest release at most once a day, in the background,
+This fork asks nobody by default. Only with ``NXONAUT_UPDATE_REPO=<owner>/<repository>``
+the sidecar asks GitHub for the latest release at most once a day, in the background,
 and writes the answer to ``<workspace>/.nx-mcp/update-check.json``; the NX panel reads
 that file and shows a line while a newer version exists. The request is one anonymous
 GET of the public releases API: nothing about the user, NX or the parts is sent.
@@ -22,12 +23,16 @@ from pathlib import Path
 
 logger = logging.getLogger("nx_mcp")
 
-REPO = "MichaelHaldimann-png/NXonaut"
-LATEST_URL = f"https://api.github.com/repos/{REPO}/releases/latest"
-RELEASES_PAGE = f"https://github.com/{REPO}/releases/latest"
+REPO_ENV = "NXONAUT_UPDATE_REPO"
 CHECK_FILE = "update-check.json"
 CHECK_EVERY_SECONDS = 24 * 3600
 SWITCH_ENV = "NXONAUT_UPDATE_CHECK"
+
+
+def repo(variable: str = REPO_ENV) -> str | None:
+    """The ``<owner>/<repository>`` in an environment variable, or None: ask nobody."""
+    name = os.environ.get(variable, "").strip()
+    return name if re.fullmatch(r"[\w.-]+/[\w.-]+", name) else None
 
 
 def installed_version() -> str | None:
@@ -78,17 +83,22 @@ def read(workspace: Path) -> dict:
 
 def notice(workspace: Path) -> str | None:
     """The panel's update line, or None while this installation is the newest."""
+    source = repo()
+    if source is None:  # an answer cached before the check was turned off does not count
+        return None
     installed = installed_version()
     latest = read(workspace).get("latest")
     if not newer(latest, installed):
         return None
     shown = str(latest).lstrip("v")
-    return f"⬆  NXonaut {shown} is available (you have {installed}): {RELEASES_PAGE}"
+    page = f"https://github.com/{source}/releases/latest"
+    return f"⬆  NXonaut {shown} is available (you have {installed}): {page}"
 
 
 def _fetch(timeout: float = 10.0) -> str | None:
     request = urllib.request.Request(
-        LATEST_URL, headers={"Accept": "application/vnd.github+json", "User-Agent": "NXonaut"}
+        f"https://api.github.com/repos/{repo()}/releases/latest",
+        headers={"Accept": "application/vnd.github+json", "User-Agent": "NXonaut"},
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 - fixed https URL
         tag = json.loads(response.read().decode("utf-8")).get("tag_name")
@@ -97,6 +107,8 @@ def _fetch(timeout: float = 10.0) -> str | None:
 
 def check(workspace: Path, *, fetch=_fetch, now: float | None = None) -> dict:
     """Ask GitHub once a day (cached in the workspace); the cached answer otherwise."""
+    if repo() is None:
+        return {}
     if os.environ.get(SWITCH_ENV, "").strip().lower() in ("0", "off", "false", "no"):
         return {}
     now = time.time() if now is None else now

@@ -17,5 +17,7 @@ Codex), and for NX where noted.
 | `NXONAUT_MAX_INSTANCES` | Most NX windows NXonaut works in and starts at once (default `4`; each needs an NX licence). Or `{"max_nx_instances": 4}` in `<workspace>/.nxonaut/config.json`. See [Several NX windows](working-in-nx.md#several-nx-windows-at-once) |
 | `NXONAUT_NX_MEMORY_GB` | Free memory one more NX needs before `nx_instances` starts it (default `3.5`) |
 | `NXONAUT_NX_LAUNCHER` | The program or `.bat` that starts NX, when `nx_instances` should start more NX another way than the running one was started (e.g. a company launcher) |
-| `NXONAUT_UPDATE_CHECK` | `off`: no daily look at GitHub for a newer NXonaut release (one anonymous request; the panel shows a line when there is one) |
+| `NXONAUT_UPDATE_REPO` | `<owner>/<repository>`: look there once a day for a newer release (one anonymous request to GitHub; the panel shows a line when there is one). Not set by default: nobody is asked |
+| `NXONAUT_UPDATE_CHECK` | `off`: no such look even when a repository is set |
+| `NXONAUT_REPORT_REPO` | `<owner>/<repository>` whose GitHub issues take error reports. Not set by default: reports stay on this computer |
 | `NX_MCP_BRIDGE_DESCRIPTOR` | Only for a non-standard setup: the bridge file NX writes (for NX, `NX_MCP_UI_DESCRIPTOR` sets where it writes it) |
