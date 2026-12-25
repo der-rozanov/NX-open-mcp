@@ -117,6 +117,9 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DOC)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if args.check and not args.output.is_file():
+        print(f"Skipped: {args.output} is an internal document, absent from this checkout.")
+        return 0
     current = args.output.read_text(encoding="utf-8")
     result = replace(current, render(*load()))
     if args.check:

@@ -51,10 +51,6 @@ nav:
   - Reference:
       - Tools: tools.md
       - Capability matrix: capability-matrix.md
-  - Development:
-      - For developers: development.md
-      - Architecture: design/architecture.md
-      - Tool surface: design/tool-surface.md
-      - Multi-agent builds: guides/multi-agent-builds.md
+  - Multi-agent builds: guides/multi-agent-builds.md
   - Changelog: changelog.md
   - Credits: credits.md

@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 
+import pytest
+
 from tests.sidecar import test_budget
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/generate_budget_table.py"
@@ -26,4 +28,8 @@ def test_the_table_shows_each_cap_with_its_measured_value():
 def test_only_the_marked_section_is_replaced():
     doc = f"before\n{table.BEGIN}\nold\n{table.END}\nafter\n"
     assert table.replace(doc, "NEW") == "before\nNEW\nafter\n"
+
+
+@pytest.mark.skipif(not table.DOC.is_file(), reason="docs/design is not in the repository")
+def test_the_design_doc_has_the_marked_section():
     assert table.BEGIN in table.DOC.read_text(encoding="utf-8")

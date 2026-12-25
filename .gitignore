@@ -23,8 +23,26 @@ coverage.xml
 htmlcov/
 /scratchpad/
 
-# Personal Claude Code settings
-.claude/settings.local.json
+# Internal project documents: fork context, plans, working notes
+/FORK.md
+/PLAN.md
+/TODO.md
+/NOTES.md
+/docs/design/
+/docs/development.md
+/docs/internal/
+
+# Instructions and settings for coding agents
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+
+# Modelling instructions stay in the repository: AGENTS.md, docs/engineering-rules.md,
+# docs/working-in-nx.md, docs/custom-scripts.md, docs/guides/, src/nx_mcp/design_rules/
 
 # Scratch files NX writes to its working directory (dev_start_nx.py runs NX elsewhere)
 udf_database.txt
