@@ -36,10 +36,10 @@
     "nx_create_sketch_corner": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
     "nx_edit_sketch_curves": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a"
   },
-  "recorded": "2026-12-25T17:59:55Z",
-  "passed": false,
+  "recorded": "2026-12-25T18:11:23Z",
+  "passed": true,
   "checks": 52,
-  "failed_checks": 13,
+  "failed_checks": 0,
   "steps": [
     {
       "index": 1,
@@ -66,23 +66,8 @@
       "index": 4,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 7,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "mutation_outcome: equals failed",
-        "data.constraints: missing",
-        "data.constraints.0.type: missing",
-        "data.constraints.0.residual: missing",
-        "data.constraints.1.type: missing",
-        "data.constraints.1.constraints: missing",
-        "data.constraints.2.type: missing"
-      ]
+      "passed": true,
+      "checks": 7
     },
     {
       "index": 5,
@@ -95,12 +80,8 @@
       "index": 6,
       "call": "nx_get_sketch",
       "setup": false,
-      "passed": false,
-      "checks": 7,
-      "failures": [
-        "data.curves.1.end: close failed (wanted [10,70], actual [25.0,70.0])",
-        "data.curves.2.start.1: close failed (wanted 93, actual 90.0)"
-      ]
+      "passed": true,
+      "checks": 7
     },
     {
       "index": 7,
@@ -127,18 +108,8 @@
       "index": 10,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "error.category: equals failed",
-        "error.message: contains failed",
-        "mutation_outcome: equals failed"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 11,

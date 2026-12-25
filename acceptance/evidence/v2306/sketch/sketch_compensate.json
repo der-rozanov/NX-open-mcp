@@ -31,10 +31,10 @@
     "nx_edit_sketch_curves": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a",
     "nx_create_sketch_projection": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893"
   },
-  "recorded": "2026-12-25T17:58:32Z",
-  "passed": false,
+  "recorded": "2026-12-25T18:09:50Z",
+  "passed": true,
   "checks": 38,
-  "failed_checks": 5,
+  "failed_checks": 0,
   "steps": [
     {
       "index": 1,
@@ -75,34 +75,15 @@
       "index": 6,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 1,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "data.constraints.0.residual: missing"
-      ]
+      "passed": true,
+      "checks": 1
     },
     {
       "index": 7,
       "call": "nx_undo_operation",
       "setup": false,
-      "passed": false,
-      "checks": 2,
-      "error": {
-        "code": "NX_NOT_FOUND",
-        "category": "not_found",
-        "field": "/operation"
-      },
-      "failures": [
-        "unexpected error NX_NOT_FOUND",
-        "data.compensated: missing",
-        "data.restored.0: missing"
-      ]
+      "passed": true,
+      "checks": 2
     },
     {
       "index": 8,

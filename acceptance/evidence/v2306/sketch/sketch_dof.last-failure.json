@@ -11,10 +11,10 @@
   "sources": {
     "nx_get_sketch": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293"
   },
-  "recorded": "2026-12-25T17:59:28Z",
+  "recorded": "2026-12-25T18:10:55Z",
   "passed": false,
-  "checks": 7,
-  "failed_checks": 0,
+  "checks": 40,
+  "failed_checks": 7,
   "steps": [
     {
       "index": 1,
@@ -48,16 +48,119 @@
       "index": 5,
       "call": "nx_create_sketch_constraints",
       "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 6,
+      "call": "nx_create_sketch_dimensions",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 7,
+      "call": "nx_get_sketch",
+      "setup": false,
       "passed": false,
-      "checks": 0,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
+      "checks": 11,
       "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED"
+        "data.status.dof: equals failed (wanted 5, actual 7)",
+        "data.curves.1.dof: equals failed (wanted 1, actual 3)",
+        "data.constraints: count failed"
       ]
+    },
+    {
+      "index": 8,
+      "call": "nx_create_sketch_constraints",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 9,
+      "call": "nx_create_sketch_dimensions",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 10,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 6,
+      "failures": [
+        "data.status.dof: equals failed",
+        "data.curves.1.dof: missing",
+        "data.curves.3.dof: missing"
+      ]
+    },
+    {
+      "index": 11,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 12,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 3,
+      "failures": [
+        "data.status.dof: equals failed"
+      ]
+    },
+    {
+      "index": 13,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 14,
+      "call": "nx_create_sketch_curves",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 15,
+      "call": "nx_create_sketch_constraints",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 16,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 10
+    },
+    {
+      "index": 17,
+      "call": "nx_create_sketch_dimensions",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 18,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 19,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
     }
   ]
 }

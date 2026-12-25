@@ -21,11 +21,11 @@
   },
   "nx_create_sketch": {
     "v2306": {
-      "checks": 26,
+      "checks": 19,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T18:00:03Z",
-      "scenario": "acceptance/sketch/sketch_one_call.json",
-      "scenario_sha256": "28aec7087dac04c4c4c1a36938f9c6a2fcaf4dc91e16a02d186545bb865e1d9e",
+      "recorded": "2026-12-25T18:12:30Z",
+      "scenario": "acceptance/sketch/slot_names.json",
+      "scenario_sha256": "131dd67a52c3be2b2130a04c32b49a14d5dbf64163a350677b4f40b996cc9db9",
       "source_sha256": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293",
       "variants": [
         "on",
@@ -48,6 +48,22 @@
     }
   },
   "nx_create_sketch_constraints": {
+    "v2306": {
+      "checks": 52,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:11:23Z",
+      "scenario": "acceptance/sketch/sketch_natural_ops.json",
+      "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
+      "source_sha256": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+      "variants": [
+        "coincident",
+        "fixed",
+        "horizontal",
+        "midpoint",
+        "point_on_curve",
+        "vertical"
+      ]
+    },
     "v2406": {
       "checks": 88,
       "nx_build": "2406.9160",
@@ -75,11 +91,11 @@
   },
   "nx_create_sketch_copy": {
     "v2306": {
-      "checks": 35,
+      "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T17:58:46Z",
-      "scenario": "acceptance/sketch/sketch_copy.json",
-      "scenario_sha256": "4b8f122eafa6533abbe11a7348ef4eab0c7c485fbc7ec307c0e1dd415d3642ef",
+      "recorded": "2026-12-25T18:11:23Z",
+      "scenario": "acceptance/sketch/sketch_natural_ops.json",
+      "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
       "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
       "variants": [
         "mirror",
@@ -101,11 +117,11 @@
   },
   "nx_create_sketch_corner": {
     "v2306": {
-      "checks": 30,
+      "checks": 52,
       "nx_build": "2306.6001",
-      "recorded": "2026-12-25T17:58:54Z",
-      "scenario": "acceptance/sketch/sketch_corner.json",
-      "scenario_sha256": "2d9b5aee63b01a8cfdc24f7bcc9ccf5857219d84dbc05b9ae9cf2190aceea2d4",
+      "recorded": "2026-12-25T18:11:23Z",
+      "scenario": "acceptance/sketch/sketch_natural_ops.json",
+      "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
       "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
       "variants": [
         "chamfer",
@@ -168,6 +184,20 @@
     }
   },
   "nx_create_sketch_dimensions": {
+    "v2306": {
+      "checks": 52,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:11:23Z",
+      "scenario": "acceptance/sketch/sketch_natural_ops.json",
+      "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
+      "source_sha256": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+      "variants": [
+        "diameter",
+        "length",
+        "perpendicular_distance",
+        "radius"
+      ]
+    },
     "v2406": {
       "checks": 88,
       "nx_build": "2406.9160",
@@ -215,6 +245,22 @@
     }
   },
   "nx_edit_sketch_curves": {
+    "v2306": {
+      "checks": 52,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:11:23Z",
+      "scenario": "acceptance/sketch/sketch_natural_ops.json",
+      "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
+      "source_sha256": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a",
+      "variants": [
+        "arc",
+        "construction",
+        "delete",
+        "extend",
+        "line",
+        "trim"
+      ]
+    },
     "v2406": {
       "checks": 52,
       "nx_build": "2406.9160",

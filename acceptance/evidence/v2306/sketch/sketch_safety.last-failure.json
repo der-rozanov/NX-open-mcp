@@ -32,10 +32,10 @@
     "nx_create_sketch_copy": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
     "nx_create_sketch_projection": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893"
   },
-  "recorded": "2026-12-25T18:00:37Z",
+  "recorded": "2026-12-25T18:12:15Z",
   "passed": false,
-  "checks": 61,
-  "failed_checks": 15,
+  "checks": 88,
+  "failed_checks": 1,
   "steps": [
     {
       "index": 1,
@@ -118,36 +118,15 @@
       "index": 12,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 2,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "mutation_outcome: equals failed",
-        "data.constraints.0.residual: missing"
-      ]
+      "passed": true,
+      "checks": 2
     },
     {
       "index": 13,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "mutation_outcome: equals failed",
-        "data.constraints.0.already_existed: missing",
-        "data.constraints.0.constraints: missing"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 14,
@@ -160,19 +139,8 @@
       "index": 15,
       "call": "nx_create_sketch_constraints",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "mutation_outcome: equals failed",
-        "data.constraints.0.type: missing",
-        "data.constraints.0.residual: missing"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 16,
@@ -192,19 +160,8 @@
       "index": 18,
       "call": "nx_edit_sketch_curves",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
-      "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED",
-        "mutation_outcome: equals failed",
-        "data.edits.0.curves.0.end: missing",
-        "data.moved: missing"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 19,
@@ -252,16 +209,151 @@
       "index": 25,
       "call": "nx_create_sketch_constraints",
       "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 26,
+      "call": "nx_create_sketch_dimensions",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 27,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 28,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 29,
+      "call": "nx_create_sketch_copy",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 30,
+      "call": "nx_create_sketch_copy",
+      "setup": false,
       "passed": false,
-      "checks": 0,
-      "error": {
-        "code": "NX_VERSION_UNSUPPORTED",
-        "category": "unavailable",
-        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
-      },
+      "checks": 4,
       "failures": [
-        "unexpected error NX_VERSION_UNSUPPORTED"
+        "data.expression.value: missing"
       ]
+    },
+    {
+      "index": 31,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 32,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 33,
+      "call": "nx_create_extrude",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 34,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 35,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 36,
+      "call": "nx_create_sketch_projection",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 37,
+      "call": "nx_create_sketch_projection",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 38,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 39,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 40,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 41,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 42,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 43,
+      "call": "nx_create_sketch_projection",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 44,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 5
+    },
+    {
+      "index": 45,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
     }
   ]
 }
