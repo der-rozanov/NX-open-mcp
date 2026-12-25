@@ -390,6 +390,51 @@ def _make_relation(tx, sk, kind, objs, field=None):
     ksketch.require_kept(sk, kept, field)
 
 
+def _joined(tx, sk, first, second) -> bool:
+    """Whether persistent coincident constraints already join two vertices, also through
+    other curves (a third one would be redundant)."""
+    links: list[set] = []
+    for c in ksketch.constraints(tx, sk):
+        if ksketch.constraint_type(tx, c) in ("coincident", "concentric"):
+            links.append({(int(o.Tag), w) for o, w in (kdof.geometry(tx, c) or [])})
+    goal = (int(second[0].Tag), second[1])
+    reached = {(int(first[0].Tag), first[1])}
+    grew = True
+    while grew:
+        grew = False
+        for link in links:
+            if link & reached and not link <= reached:
+                reached |= link
+                grew = True
+    return goal in reached
+
+
+def _hold_touching_ends(tx, sk, objs) -> None:
+    """Make the coincident constraint NX 2306 leaves out on ends that touch already.
+
+    Live NX 2306: Make Coincident creates nothing there. NX keeps such ends together, but
+    no constraint says so, so the sketch reads freer than it is. Newer builds (their drag
+    builder reports a solver status) are left alone. A constraint NX refuses, or that
+    over-constrains the sketch, is dropped: the item then stays the note it was.
+    """
+    if hasattr(tx.nx.SketchDragGeometryBuilder, "GetSolverStatus"):
+        return
+    first, second = objs["points"]
+    if not _holds(tx, sk, "coincident", objs) or _joined(tx, sk, first, second):
+        return
+    try:
+        made = sk.sketch.CreateCoincidentConstraint(
+            ksketch.constraint_geometry(tx, *first), ksketch.constraint_geometry(tx, *second)
+        )
+    except Exception:  # NX's own refusal: the geometry holds the item all the same
+        return
+    if made is not None and ksketch.status(tx, sk)["status"] in common.BAD_STATES:
+        with native(default="NX_UPDATE_FAILED"):
+            errors = sk.sketch.DeleteObjects([made])
+            if errors is not None:
+                errors.Dispose()
+
+
 def _symmetric(tx, sk, objs, field=None):
     (a, c), centerline = objs["curves"], objs["centerline"]
     kept = ksketch.curve_labels(sk)
@@ -858,7 +903,10 @@ def _apply(tx, sk, kind, objs, row, field):
     elif kind in ("horizontal", "vertical", "midpoint", "point_on_curve"):
         row["drag_status"] = _create_and_drag(tx, sk, kind, objs, field)
     else:
+        known = {int(c.Tag) for c in ksketch.constraints(tx, sk)}
         _make_relation(tx, sk, kind, objs, field)
+        if kind == "coincident" and known >= {int(c.Tag) for c in ksketch.constraints(tx, sk)}:
+            _hold_touching_ends(tx, sk, objs)
     with native(default="NX_UPDATE_FAILED"):
         sk.sketch.Update()
 

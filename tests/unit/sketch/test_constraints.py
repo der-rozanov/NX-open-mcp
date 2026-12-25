@@ -78,6 +78,74 @@ def test_a_drag_without_a_solver_status_is_checked_on_the_geometry():
     assert bad.mutation_outcome == "rolled_back" and len(sk.constraints) == count
 
 
+def _coincident(nx, a, wa, b, wb):
+    return {"type": "coincident", "points": [
+        {"curve": nx.cref(a), "point": wa}, {"curve": nx.cref(b), "point": wb}]}  # fmt: skip
+
+
+def _corner(nx):
+    """Two lines whose ends touch, on an NX whose Make Coincident then makes nothing."""
+    nx.on_commit("SketchMakeCoincidentBuilder", lambda b: None)
+    sk = nx.sketch(active=True)
+    return sk, nx.line(sk, (0, 0, 0), (40, 0, 0)), nx.line(sk, (40, 0, 0), (40, 20, 0))
+
+
+def test_touching_ends_get_the_coincident_constraint_nx_2306_leaves_out():
+    nx = sketch_nx()
+    sk, a, b = _corner(nx)
+    ok = _constrain(nx, sk, _coincident(nx, a, "end", b, "start"))
+    assert ok.ok, ok
+    row = ok.data["constraints"][0]
+    assert len(row["constraints"]) == 1 and "already_existed" not in row
+    assert [c.ConstraintType for c in sk.constraints] == [CT.Coincident]
+
+
+def test_newer_nx_keeps_its_own_answer_for_touching_ends():
+    nx = sketch_nx()
+    nx.nx.SketchDragGeometryBuilder.GetSolverStatus = lambda self: 4
+    sk, a, b = _corner(nx)
+    ok = _constrain(nx, sk, _coincident(nx, a, "end", b, "start"))
+    assert ok.ok and ok.data["constraints"][0]["already_existed"] is True, ok
+    assert sk.constraints == []
+
+
+def test_ends_joined_through_another_curve_get_no_redundant_constraint():
+    nx = sketch_nx()
+    sk, a, b = _corner(nx)
+    c = nx.line(sk, (40, 0, 0), (60, 30, 0))
+    ok = _constrain(
+        nx,
+        sk,
+        _coincident(nx, a, "end", b, "start"),
+        _coincident(nx, b, "start", c, "start"),
+        _coincident(nx, a, "end", c, "start"),
+    )
+    assert ok.ok, ok
+    assert len(sk.constraints) == 2 and ok.data["constraints"][2]["already_existed"] is True
+
+
+def test_a_coincident_constraint_that_overconstrains_is_dropped_again():
+    nx = sketch_nx()
+    sk, a, b = _corner(nx)
+    make = sk.CreateCoincidentConstraint
+
+    def refused(*args):
+        made = make(*args)
+        sk.over = True
+        return made
+
+    delete = sk.DeleteObjects
+
+    def relieve(objs):
+        sk.over = False
+        return delete(objs)
+
+    sk.CreateCoincidentConstraint, sk.DeleteObjects = refused, relieve
+    ok = _constrain(nx, sk, _coincident(nx, a, "end", b, "start"))
+    assert ok.ok and ok.data["constraints"][0]["already_existed"] is True, ok
+    assert sk.constraints == []
+
+
 def test_relations_move_the_second_curve():
     nx = sketch_nx()
     sk = nx.sketch(active=True)
