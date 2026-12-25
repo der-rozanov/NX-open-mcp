@@ -19,12 +19,12 @@
   "nx_version": "v2306",
   "nx_build": "2306.6001",
   "sources": {
-    "nx_create_sketch_dimensions": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a"
+    "nx_create_sketch_dimensions": "cb61debb9d256401d7a419b25283cc214f6dbd66b4083e07f031333636d5bbbc"
   },
-  "recorded": "2026-12-25T18:24:02Z",
-  "passed": false,
+  "recorded": "2026-12-25T18:47:25Z",
+  "passed": true,
   "checks": 39,
-  "failed_checks": 2,
+  "failed_checks": 0,
   "steps": [
     {
       "index": 1,
@@ -51,11 +51,8 @@
       "index": 4,
       "call": "nx_create_sketch_dimensions",
       "setup": false,
-      "passed": false,
-      "checks": 21,
-      "failures": [
-        "data.dimensions.0.expression.units: equals failed"
-      ]
+      "passed": true,
+      "checks": 21
     },
     {
       "index": 5,
@@ -166,11 +163,8 @@
       "index": 20,
       "call": "nx_create_sketch_dimensions",
       "setup": false,
-      "passed": false,
-      "checks": 3,
-      "failures": [
-        "data.dimensions.0.expression.units: equals failed"
-      ]
+      "passed": true,
+      "checks": 3
     },
     {
       "index": 21,

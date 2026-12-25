@@ -13,9 +13,9 @@
   "nx_version": "v2306",
   "nx_build": "2306.6001",
   "sources": {
-    "nx_create_sketch_constraints": "ffe4e5726a5208797af8cf319df5342a30bbe56ecd33b7c1f1c627103002fd9a"
+    "nx_create_sketch_constraints": "cb61debb9d256401d7a419b25283cc214f6dbd66b4083e07f031333636d5bbbc"
   },
-  "recorded": "2026-12-25T18:22:09Z",
+  "recorded": "2026-12-25T18:45:33Z",
   "passed": true,
   "checks": 22,
   "failed_checks": 0,

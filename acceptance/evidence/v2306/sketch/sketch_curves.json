@@ -18,9 +18,9 @@
   "nx_version": "v2306",
   "nx_build": "2306.6001",
   "sources": {
-    "nx_create_sketch_curves": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a"
+    "nx_create_sketch_curves": "c6eee3622df58612327f5b5e69c66771ead7a03188f14a9617f8ad2dff558eb9"
   },
-  "recorded": "2026-12-25T17:59:09Z",
+  "recorded": "2026-12-25T18:47:10Z",
   "passed": true,
   "checks": 52,
   "failed_checks": 0,
