@@ -1,0 +1,83 @@
+{
+  "format": 2,
+  "scenario": "acceptance/parts_files/save_all.json",
+  "scenario_sha256": "d8e804662656aab9c155dd05818ac6b6e6afec6f9623e1ad626c87dc502a158e",
+  "domain": "parts_files",
+  "covers": {
+    "nx_save_all": []
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_save_all": "de6e9b8485199afc297060b74f03bd40604feaa5301d56d8d97b6683ece11514"
+  },
+  "recorded": "2026-12-25T19:01:29Z",
+  "passed": true,
+  "checks": 10,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_datum_plane",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_create_datum_plane",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 5,
+      "call": "nx_create_datum_plane",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 6,
+      "call": "nx_create_datum_plane",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 7,
+      "call": "nx_save_all",
+      "setup": false,
+      "passed": true,
+      "checks": 5
+    },
+    {
+      "index": 8,
+      "call": "nx_save_all",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    },
+    {
+      "index": 9,
+      "call": "nx_save_all",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    }
+  ]
+}

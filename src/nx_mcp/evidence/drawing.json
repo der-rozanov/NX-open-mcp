@@ -279,6 +279,17 @@
       ]
     }
   },
+  "nx_create_view_dimensions": {
+    "v2306": {
+      "checks": 16,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:59:07Z",
+      "scenario": "acceptance/drawing/view_dimensions.json",
+      "scenario_sha256": "dd75075d82f9061634f12cda4c95fab7ff1ee6d5efa83a6c883e1479bfff87f4",
+      "source_sha256": "421eb101b77f9cb20372d85f2db7b37f5a697594f8de6a94892921fe6d64de68",
+      "variants": []
+    }
+  },
   "nx_edit_annotation": {
     "v2406": {
       "checks": 61,

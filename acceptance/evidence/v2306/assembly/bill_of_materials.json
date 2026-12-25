@@ -1,0 +1,141 @@
+{
+  "format": 2,
+  "scenario": "acceptance/assembly/bill_of_materials.json",
+  "scenario_sha256": "a01058429ef9a4f743674d84aad71506247ad5a967f5749712d6b4a572b99198",
+  "domain": "assembly",
+  "covers": {
+    "nx_get_bill_of_materials": [],
+    "nx_export_bill_of_materials": []
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_get_bill_of_materials": "ebd90c92500d4337b65b72de1e9479bfc9fcbbdaab4c652c8e290cb4b5fb3b61",
+    "nx_export_bill_of_materials": "ebd90c92500d4337b65b72de1e9479bfc9fcbbdaab4c652c8e290cb4b5fb3b61"
+  },
+  "recorded": "2026-12-25T18:57:36Z",
+  "passed": true,
+  "checks": 20,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_set_material",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_save_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 5,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 6,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 7,
+      "call": "nx_save_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 8,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 9,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 10,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 11,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 12,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 13,
+      "call": "nx_edit_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 14,
+      "call": "nx_get_bill_of_materials",
+      "setup": false,
+      "passed": true,
+      "checks": 10
+    },
+    {
+      "index": 15,
+      "call": "nx_get_bill_of_materials",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 16,
+      "call": "nx_export_bill_of_materials",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 17,
+      "call": "nx_export_bill_of_materials",
+      "setup": false,
+      "passed": true,
+      "checks": 2
+    }
+  ]
+}

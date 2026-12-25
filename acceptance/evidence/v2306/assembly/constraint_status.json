@@ -1,0 +1,111 @@
+{
+  "format": 2,
+  "scenario": "acceptance/assembly/constraint_status.json",
+  "scenario_sha256": "5b7cb6ae880e36a750bd54d4c5e935396e37bf70bd6a4c88ed54462c536e1a6c",
+  "domain": "assembly",
+  "covers": {
+    "nx_list_assembly_constraints": []
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_list_assembly_constraints": "e9b01a4d9ac76e6bc120f43af6eb2152d315ed8a4d8cf13607711fac1bc03d4e"
+  },
+  "recorded": "2026-12-25T18:57:52Z",
+  "passed": true,
+  "checks": 11,
+  "failed_checks": 0,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_primitive",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_save_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 5,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 6,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 7,
+      "call": "nx_create_component",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 8,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 9,
+      "call": "nx_find_geometry",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 10,
+      "call": "nx_create_assembly_constraint",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 11,
+      "call": "nx_create_assembly_constraint",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 12,
+      "call": "nx_list_assembly_constraints",
+      "setup": false,
+      "passed": true,
+      "checks": 8
+    },
+    {
+      "index": 13,
+      "call": "nx_list_assembly_constraints",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    }
+  ]
+}

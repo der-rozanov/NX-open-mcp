@@ -2,24 +2,207 @@
  "covers": {
   "nx_create_view_dimensions": []
  },
- "fixture": "fixtures/drawing_block_mm.prt",
- "part": null,
+ "fixture": null,
+ "part": "new",
  "steps": [
-  {"call": "nx_open_part", "setup": true, "save": "part", "args": {"path": "$fixture"}},
-  {"call": "nx_create_drawing_sheet", "setup": true, "save": "sh",
-   "args": {"name": "SHT1", "size": "a3", "projection": "first_angle"}},
-  {"call": "nx_create_drawing_view", "setup": true, "save": "top",
-   "args": {"type": "base", "sheet": "$sh.data.sheet.id", "orientation": "top", "position": [120, 200]}},
-  {"call": "nx_create_view_dimensions", "args": {"view": "$top.data.view.id", "include": ["holes"]},
+  {
+   "call": "nx_create_part",
+   "setup": true,
+   "args": {
+    "path": "$part",
+    "units": "mm"
+   }
+  },
+  {
+   "call": "nx_create_primitive",
+   "setup": true,
+   "save": "blk",
+   "args": {
+    "length": 100,
+    "width": 60,
+    "height": 20
+   }
+  },
+  {
+   "call": "nx_find_geometry",
+   "setup": true,
+   "save": "top",
+   "args": {
+    "owner": "$blk.data.bodies.0.id",
+    "kind": "face",
+    "geometry_type": "plane",
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "limit": 1,
+    "order": "highest",
+    "axis": "z"
+   }
+  },
+  {
+   "call": "nx_create_hole",
+   "setup": true,
+   "args": {
+    "face": "$top.data.items.0.id",
+    "positions": [
+     [
+      25,
+      15,
+      20
+     ]
+    ],
+    "form": "simple",
+    "diameter": 16,
+    "depth": {
+     "type": "through_all"
+    }
+   }
+  },
+  {
+   "call": "nx_find_geometry",
+   "setup": true,
+   "save": "top",
+   "args": {
+    "owner": "$blk.data.bodies.0.id",
+    "kind": "face",
+    "geometry_type": "plane",
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "limit": 1,
+    "order": "highest",
+    "axis": "z"
+   }
+  },
+  {
+   "call": "nx_create_hole",
+   "setup": true,
+   "args": {
+    "face": "$top.data.items.0.id",
+    "positions": [
+     [
+      70,
+      40,
+      20
+     ]
+    ],
+    "form": "simple",
+    "diameter": 10,
+    "depth": {
+     "type": "through_all"
+    }
+   }
+  },
+  {
+   "call": "nx_create_drawing_sheet",
+   "setup": true,
+   "save": "sh",
+   "args": {
+    "name": "SHT1",
+    "size": "a3",
+    "projection": "first_angle"
+   }
+  },
+  {
+   "call": "nx_create_drawing_view",
+   "setup": true,
+   "save": "top",
+   "args": {
+    "type": "base",
+    "sheet": "$sh.data.sheet.id",
+    "orientation": "top",
+    "position": [
+     120,
+     200
+    ]
+   }
+  },
+  {
+   "call": "nx_create_view_dimensions",
+   "args": {
+    "view": "$top.data.view.id",
+    "include": [
+     "holes"
+    ]
+   },
    "intent": "Acceptance: one diameter per hole size",
-   "expect": {"mutation_outcome": "committed", "data.dimensions.0.value": {"close": 16, "tol": 1e-6},
-    "data.dimensions.1.value": {"close": 10, "tol": 1e-6}, "data.counts.skipped": {"close": 0, "tol": 0}}},
-  {"call": "nx_create_view_dimensions", "args": {"view": "$top.data.view.id", "scheme": "baseline", "include": ["positions"]},
-   "intent": "Acceptance: x positions from the left edge: hole centres, then the right edge",
-   "expect": {"mutation_outcome": "committed", "data.dimensions.0.value": {"close": 25, "tol": 1e-6},
-    "data.dimensions.1.value": {"close": 60, "tol": 1e-6}, "data.counts.skipped": {"close": 0, "tol": 0}}},
-  {"call": "nx_create_view_dimensions", "args": {"view": "$top.data.view.id", "include": ["positions", "overall"]},
-   "expect": {"error.code": "NX_INVALID_ARGUMENT", "error.field": "/include", "mutation_outcome": "not_started"}},
-  {"call": "nx_close_part", "setup": true, "args": {"part": "$part.data.part.id", "save": false}}
+   "expect": {
+    "mutation_outcome": "committed",
+    "data.dimensions.0.value": {
+     "close": 16,
+     "tol": 1e-06
+    },
+    "data.dimensions.1.value": {
+     "close": 10,
+     "tol": 1e-06
+    },
+    "data.counts.dimensions": 2,
+    "data.counts.skipped": {
+     "close": 0,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "call": "nx_create_view_dimensions",
+   "args": {
+    "view": "$top.data.view.id",
+    "scheme": "baseline",
+    "include": [
+     "positions"
+    ]
+   },
+   "intent": "Acceptance: positions from the left and bottom edges: hole centres, then the far edge",
+   "expect": {
+    "mutation_outcome": "committed",
+    "data.dimensions.0.value": {
+     "close": 25,
+     "tol": 1e-06
+    },
+    "data.dimensions.1.value": {
+     "close": 70,
+     "tol": 1e-06
+    },
+    "data.dimensions.2.value": {
+     "close": 100,
+     "tol": 1e-06
+    },
+    "data.dimensions.3.value": {
+     "close": 15,
+     "tol": 1e-06
+    },
+    "data.dimensions.4.value": {
+     "close": 40,
+     "tol": 1e-06
+    },
+    "data.dimensions.5.value": {
+     "close": 60,
+     "tol": 1e-06
+    },
+    "data.counts.skipped": {
+     "close": 0,
+     "tol": 0
+    }
+   }
+  },
+  {
+   "call": "nx_create_view_dimensions",
+   "args": {
+    "view": "$top.data.view.id",
+    "include": [
+     "positions",
+     "overall"
+    ]
+   },
+   "expect": {
+    "error.code": "NX_INVALID_ARGUMENT",
+    "error.field": "/include",
+    "mutation_outcome": "not_started"
+   }
+  }
  ]
 }

@@ -17,11 +17,30 @@
    "call": "nx_create_datum_plane",
    "setup": true,
    "args": {
+    "part": "pf_save_all_a",
     "method": "point_normal",
     "origin": [
      0,
      0,
      5
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "call": "nx_create_datum_plane",
+   "setup": true,
+   "args": {
+    "part": "pf_save_all_a",
+    "method": "point_normal",
+    "origin": [
+     0,
+     0,
+     15
     ],
     "normal": [
      0,
@@ -42,11 +61,30 @@
    "call": "nx_create_datum_plane",
    "setup": true,
    "args": {
+    "part": "pf_save_all_b",
     "method": "point_normal",
     "origin": [
      0,
      0,
      7
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "call": "nx_create_datum_plane",
+   "setup": true,
+   "args": {
+    "part": "pf_save_all_b",
+    "method": "point_normal",
+    "origin": [
+     0,
+     0,
+     17
     ],
     "normal": [
      0,

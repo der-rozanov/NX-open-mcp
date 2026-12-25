@@ -240,6 +240,17 @@
       "variants": []
     }
   },
+  "nx_save_all": {
+    "v2306": {
+      "checks": 10,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T19:01:29Z",
+      "scenario": "acceptance/parts_files/save_all.json",
+      "scenario_sha256": "d8e804662656aab9c155dd05818ac6b6e6afec6f9623e1ad626c87dc502a158e",
+      "source_sha256": "de6e9b8485199afc297060b74f03bd40604feaa5301d56d8d97b6683ece11514",
+      "variants": []
+    }
+  },
   "nx_save_part": {
     "v2406": {
       "checks": 18,
