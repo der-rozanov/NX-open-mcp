@@ -14,7 +14,7 @@ from nx_mcp import interactive
 from nx_mcp.bridge import BridgeDescriptor
 from nx_mcp.core import kernel
 from nx_mcp.core.errors import NXError
-from nx_mcp.interactive import ControlPanel, InteractiveHost
+from nx_mcp.interactive import InteractiveHost
 from tests.kit.objects import Body, Collection
 
 BODIES = {"kind": "body"}  # a catalogue read
@@ -575,90 +575,6 @@ def test_titles_follow_mode_and_state(host):
     assert host.panel_state()[2] == "auto"
 
 
-def test_panel_commands_and_cleanup(host):
-    panel = ControlPanel.__new__(ControlPanel)
-    panel.host = host
-    panel.user = NS(
-        DefWindowProcW=Mock(return_value=9),
-        SetWindowTextW=Mock(),
-        UpdateWindow=Mock(),
-        DestroyWindow=Mock(),
-        UnregisterClassW=Mock(),
-        PostMessageW=Mock(),
-    )
-    panel.label = 2
-    panel.hwnd = 3
-    panel._class = NS(lpszClassName="class")
-    assert interactive.ID_MODES == {111: "auto", 113: "ask"}  # two radio buttons
-    for ident, mode in ((111, "auto"), (113, "ask")):
-        assert panel._message(1, 0x111, ident, 0) == 0 and host.requested_mode == mode
-    host.requested_mode = None
-    panel._message(1, 0x111, 112, 0)  # the removed Agent drives button
-    assert host.requested_mode is None
-    for ident, answer in ((107, "run_once"), (108, "run_auto"), (104, "decline")):
-        panel._message(1, 0x111, ident, 0)
-        assert host.answer_requested == answer
-    host.requested_mode = None
-    panel._message(1, 0x111, 103, 0)
-    assert host.stop_requested
-    host.stop_requested = False
-    panel._message(1, 0x10, 0, 0)
-    assert host.stop_requested
-    host.stop_requested = False
-    host.bridge_ready = Mock()
-    panel._message(1, interactive.WM_BRIDGE_ACCEPT, 0, 0)
-    host.bridge_ready.assert_called_once()
-    host.tick = Mock()
-    panel._message(1, interactive.WM_HOST_WAKE, 0, 0)
-    host.tick.assert_called_once()
-    panel.wake()
-    panel.user.PostMessageW.assert_called_once_with(3, interactive.WM_HOST_WAKE, 0, 0)
-    assert panel._message(1, 999, 0, 0) == 9
-    assert panel._message(1, 0x111, None, 0) == 9 and host.last_error
-    panel.close()
-    panel.user.DestroyWindow.assert_called_once_with(3)
-
-
-def _panel():
-    panel = ControlPanel.__new__(ControlPanel)
-    panel.user = NS(
-        SetWindowTextW=Mock(),
-        UpdateWindow=Mock(),
-        ShowWindow=Mock(),
-        SendMessageW=Mock(),
-    )
-    panel.label, panel.hwnd = 2, 3
-    panel.radios = {"auto": 11, "ask": 13}
-    panel.run_once, panel.run_auto, panel.decline, panel.open_log = 4, 5, 6, 7
-    panel.show_part, panel.parts, panel.change_log = 8, 9, 10
-    panel._parts_rows = []
-    return panel
-
-
-def test_panel_unchanged_text_does_not_repaint():
-    panel = _panel()
-    panel.update("Idle")
-    panel.update("Idle")
-    panel.user.SetWindowTextW.assert_called_once()
-    assert panel.user.UpdateWindow.call_count == 2
-
-
-def test_panel_update_sets_title_radios_and_card_buttons():
-    panel = _panel()
-    panel.update("text", "NX MCP — Agent is waiting", "ask", "ask")
-    shown = dict(c.args for c in panel.user.ShowWindow.call_args_list)
-    assert shown == {4: 5, 5: 5, 6: 5, 7: 0, 8: 0, 10: 0}  # answers replace the log buttons
-    checks = {c.args[0]: c.args[2] for c in panel.user.SendMessageW.call_args_list}
-    assert checks == {11: 0, 13: 1}
-    panel.user.ShowWindow.reset_mock()
-    panel.update("▶  14:32:05  Extrude\n✓  14:32:01  Sketch", "NX MCP — Auto", "auto", None)
-    shown = dict(c.args for c in panel.user.ShowWindow.call_args_list)
-    assert shown == {4: 0, 5: 0, 6: 0, 7: 5, 8: 5, 10: 5}
-    calls = [c.args for c in panel.user.SetWindowTextW.call_args_list]
-    assert (3, "NX MCP — Auto") in calls
-    assert (2, "▶  14:32:05  Extrude\n✓  14:32:01  Sketch") in calls
-
-
 # -- Recovery guarantees (unchanged) ----------------------------------------
 
 
@@ -894,27 +810,13 @@ def test_grant_checkbox_shows_for_the_engineers_part_and_toggles(host, rig, monk
     assert host.grant_state() is None  # the rig part is the agent's own
     rig.e.owned_parts.clear()
     assert host.grant_state() == {"name": "test", "granted": False}
-    panel = ControlPanel.__new__(ControlPanel)
-    panel.host = host
-    panel.user = NS(
-        SetWindowTextW=Mock(), SendMessageW=Mock(), ShowWindow=Mock(), DefWindowProcW=Mock()
-    )
-    panel.grant = 9
-    panel.show_grant(host.grant_state())
-    panel.user.SetWindowTextW.assert_called_once_with(9, "Allow agent to change test")
-    panel.user.SendMessageW.assert_called_once_with(9, 0xF1, 0, 0)  # unchecked
-    panel.user.ShowWindow.assert_called_once_with(9, 5)
-    panel.show_grant(host.grant_state())  # unchanged: no repaint
-    assert panel.user.ShowWindow.call_count == 1
+    host.panel.show_grant = Mock()
     # The engineer clicks it; the next tick grants the work part.
-    assert panel._message(1, 0x111, 106, 0) == 0 and host.grant_toggle_requested
-    host.panel = panel
-    panel.update = Mock()
-    panel.wake = Mock()
+    host.grant_toggle_requested = True
     host.tick()
     assert not host.grant_toggle_requested
     assert rig.e.granted(rig.part)
-    assert panel.user.SendMessageW.call_args.args == (9, 0xF1, 1, 0)  # now checked
+    assert host.panel.show_grant.call_args.args == ({"name": "test", "granted": True},)
     assert "You allowed the agent to change test" in host.notice
     host.grant_toggle_requested = True
     host.tick()
@@ -922,7 +824,6 @@ def test_grant_checkbox_shows_for_the_engineers_part_and_toggles(host, rig, monk
     monkeypatch.setenv("NX_MCP_DEV", "1")
     host.tick()
     assert host.grant_state() == {"name": "test", "granted": False}  # gate 6 is on
-    assert panel.user.ShowWindow.call_args.args == (9, 5)  # shown in development too
 
 
 def test_light_catalogue_steps_do_not_warn_that_nx_may_pause(host):
@@ -994,18 +895,6 @@ def test_an_untested_build_shows_no_badge_unless_the_agent_may_only_read(host, m
     assert "untested" not in host.panel_text() and host.panel_state()[1] == "NX MCP — Auto"
     evidence.set_self_test({"state": "failed", "reason": "the undo failed"})
     assert host.untested_line().endswith("the agent may only read")
-
-
-def test_header_status_pill_follows_the_host():
-    host = NS(running_method=None, blocked_by=None, waiting_count=0, busy_wait=None)
-    assert interactive.panel_phase(host) == ("Ready", "ready")
-    host.running_method = "nx_create_block"
-    assert interactive.panel_phase(host) == ("Working", "working")
-    host.blocked_by = object()
-    assert interactive.panel_phase(host) == ("NX dialog open", "alert")
-    host.running_method, host.waiting_count = None, 1
-    assert interactive.panel_phase(host) == ("Waiting for you", "waiting")
-    assert interactive._rgb("#0B1530") == 0x30150B  # COLORREF is 0x00BBGGRR
 
 
 def test_calls_take_turns_between_clients_and_keep_their_own_order():

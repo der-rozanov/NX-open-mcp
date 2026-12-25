@@ -4,14 +4,22 @@ The NX MCP add-on runs inside graphical NX. A Win32 timer on NX's UI thread runs
 authenticated bridge request at a time; the MCP process your AI client starts stays
 separate and never calls NXOpen.
 
-The **NX MCP control** panel has, from top to bottom: the mode buttons
-(**Mode: (•) Auto ( ) Ask me first**, see [Panel modes](#panel-modes)); the agent's
-activity, newest first; **Parts in use**, the agent's parts; the **Allow agent to
-change <part>** checkbox when the work part is yours; and the buttons **Open log**,
-**Show part**, **Change log** and, at the right, **Stop bridge**. While a step waits for your answer
-in Ask me first, **Run once**, **Run & switch to Auto** and **Not now** replace **Open
-log** and **Show part**. Long native operations can briefly pause NX; a mode change
-and stopping take effect between steps. The panel window can be resized.
+The **NX Agent** panel (Russian: **Агент NX**) has, from top to bottom: the status and the
+language (**RU**/**EN**; at first the language of Windows); the **Mode** (**Automatic** or
+**Ask me first**, see [Panel modes](#panel-modes)); the agent's **Activity**, newest first;
+**Parts in use**, the agent's parts, with the **Allow agent to change <part>** checkbox
+when the work part is yours; and the buttons **Open Log**, **Show Part** and **Part
+History** (the part's change log). While a step waits for your answer in Ask me first,
+**Run**, **Run All** (it also switches to Automatic) and **Decline** replace them. A click
+on a group title closes or opens that group. Long native operations can briefly pause NX;
+a mode change and stopping take effect between steps. The panel can be resized at its
+right and bottom edges.
+
+**Minimize** leaves nothing of the panel in NX and the agent keeps working; the taskbar
+brings it back. A request that needs your answer opens it, and it is minimized again
+afterwards. **The X stops the agent** (the bridge) and leaves NX and its parts open.
+
+Below, "Auto" is the mode **Automatic**, and **Stop bridge** is the panel's X.
 
 ## Starting the add-on
 
@@ -63,8 +71,6 @@ between NX commands. Setup, once per machine:
 `start.py` and the startup application are the same on every release; NX 2406 is the
 tested one. The support levels per release are in
 [Supported NX versions](nx-versions.md).
-
-Closing the panel stops the bridge and gives NX back, leaving NX and its parts open.
 
 ## Panel modes
 

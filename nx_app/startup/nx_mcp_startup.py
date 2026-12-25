@@ -119,6 +119,7 @@ user32.SetWindowPos.argtypes = [
 WM_TIMER = 0x0113
 HWND_MESSAGE = w.HWND(-3)
 SW_SHOWNA = 8
+SW_SHOWNOACTIVATE = 4  # also restores a minimized panel
 SWP_SHOW_ON_TOP = 0x0001 | 0x0002 | 0x0010 | 0x0040  # NOSIZE|NOMOVE|NOACTIVATE|SHOWWINDOW
 
 
@@ -276,7 +277,7 @@ def panel_windows():
 
 def show_window(hwnd):
     """Show a panel above NX's windows without taking the focus from NX."""
-    user32.ShowWindow(hwnd, SW_SHOWNA)
+    user32.ShowWindow(hwnd, SW_SHOWNOACTIVATE if user32.IsIconic(hwnd) else SW_SHOWNA)
     user32.SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_SHOW_ON_TOP)
 
 
