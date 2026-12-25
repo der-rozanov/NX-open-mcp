@@ -1,5 +1,14 @@
 {
   "nx_check_sketch": {
+    "v2306": {
+      "checks": 55,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T17:59:45Z",
+      "scenario": "acceptance/sketch/sketch_natural_args.json",
+      "scenario_sha256": "05cff6213c2fb50314f6b49a099b1d4306791a21eee6d1547df274b8ce88197c",
+      "source_sha256": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293",
+      "variants": []
+    },
     "v2406": {
       "checks": 55,
       "nx_build": "2406.9160",
@@ -11,6 +20,19 @@
     }
   },
   "nx_create_sketch": {
+    "v2306": {
+      "checks": 26,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:00:03Z",
+      "scenario": "acceptance/sketch/sketch_one_call.json",
+      "scenario_sha256": "28aec7087dac04c4c4c1a36938f9c6a2fcaf4dc91e16a02d186545bb865e1d9e",
+      "source_sha256": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293",
+      "variants": [
+        "on",
+        "path",
+        "principal"
+      ]
+    },
     "v2406": {
       "checks": 26,
       "nx_build": "2406.9160",
@@ -52,6 +74,18 @@
     }
   },
   "nx_create_sketch_copy": {
+    "v2306": {
+      "checks": 35,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T17:58:46Z",
+      "scenario": "acceptance/sketch/sketch_copy.json",
+      "scenario_sha256": "4b8f122eafa6533abbe11a7348ef4eab0c7c485fbc7ec307c0e1dd415d3642ef",
+      "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
+      "variants": [
+        "mirror",
+        "offset"
+      ]
+    },
     "v2406": {
       "checks": 88,
       "nx_build": "2406.9160",
@@ -66,6 +100,18 @@
     }
   },
   "nx_create_sketch_corner": {
+    "v2306": {
+      "checks": 30,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T17:58:54Z",
+      "scenario": "acceptance/sketch/sketch_corner.json",
+      "scenario_sha256": "2d9b5aee63b01a8cfdc24f7bcc9ccf5857219d84dbc05b9ae9cf2190aceea2d4",
+      "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
+      "variants": [
+        "chamfer",
+        "fillet"
+      ]
+    },
     "v2406": {
       "checks": 88,
       "nx_build": "2406.9160",
@@ -80,6 +126,26 @@
     }
   },
   "nx_create_sketch_curves": {
+    "v2306": {
+      "checks": 18,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:00:44Z",
+      "scenario": "acceptance/sketch/sketch_spline.json",
+      "scenario_sha256": "b2247732fed3a13ea86a715a2f0f5ee3a1c8722b0caad6332f0507d5a5f2aa36",
+      "source_sha256": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a",
+      "variants": [
+        "arc",
+        "circle",
+        "ellipse",
+        "line",
+        "polygon",
+        "polyline",
+        "rectangle",
+        "rounded_rectangle",
+        "slot",
+        "spline"
+      ]
+    },
     "v2406": {
       "checks": 18,
       "nx_build": "2406.9160",
@@ -123,6 +189,18 @@
     }
   },
   "nx_create_sketch_projection": {
+    "v2306": {
+      "checks": 18,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T18:00:28Z",
+      "scenario": "acceptance/sketch/sketch_projection_default.json",
+      "scenario_sha256": "e8a34918e3f85a9dcb0c6da0bc91054f4c84b70cb0e6fa3cba87b61cf1003725",
+      "source_sha256": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
+      "variants": [
+        "intersect",
+        "project"
+      ]
+    },
     "v2406": {
       "checks": 88,
       "nx_build": "2406.9160",
@@ -155,6 +233,15 @@
     }
   },
   "nx_finish_sketch": {
+    "v2306": {
+      "checks": 55,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T17:59:45Z",
+      "scenario": "acceptance/sketch/sketch_natural_args.json",
+      "scenario_sha256": "05cff6213c2fb50314f6b49a099b1d4306791a21eee6d1547df274b8ce88197c",
+      "source_sha256": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293",
+      "variants": []
+    },
     "v2406": {
       "checks": 55,
       "nx_build": "2406.9160",
@@ -166,6 +253,15 @@
     }
   },
   "nx_get_sketch": {
+    "v2306": {
+      "checks": 55,
+      "nx_build": "2306.6001",
+      "recorded": "2026-12-25T17:59:45Z",
+      "scenario": "acceptance/sketch/sketch_natural_args.json",
+      "scenario_sha256": "05cff6213c2fb50314f6b49a099b1d4306791a21eee6d1547df274b8ce88197c",
+      "source_sha256": "5e053b1b9e61d1cfc6957ef3e04ecd4a81f7232c26f15fda6e09a2901058c293",
+      "variants": []
+    },
     "v2406": {
       "checks": 55,
       "nx_build": "2406.9160",

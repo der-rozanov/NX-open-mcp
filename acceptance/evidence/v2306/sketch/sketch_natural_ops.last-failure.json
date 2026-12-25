@@ -1,0 +1,207 @@
+{
+  "format": 2,
+  "scenario": "acceptance/sketch/sketch_natural_ops.json",
+  "scenario_sha256": "737595a16ab5f0a25534434f6041746cd1ced10a9c5cca16d819c1644e920657",
+  "domain": "sketch",
+  "covers": {
+    "nx_create_sketch_constraints": [
+      "horizontal",
+      "vertical",
+      "fixed"
+    ],
+    "nx_create_sketch_dimensions": [
+      "length",
+      "diameter",
+      "perpendicular_distance"
+    ],
+    "nx_create_sketch_copy": [
+      "offset"
+    ],
+    "nx_create_sketch_corner": [
+      "fillet"
+    ],
+    "nx_edit_sketch_curves": [
+      "line",
+      "arc",
+      "trim",
+      "extend"
+    ]
+  },
+  "nx_version": "v2306",
+  "nx_build": "2306.6001",
+  "sources": {
+    "nx_create_sketch_constraints": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+    "nx_create_sketch_dimensions": "076e8474dc42bf2356c353cd030249bad84861fe2b079cdc1350434737b8f894",
+    "nx_create_sketch_copy": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
+    "nx_create_sketch_corner": "efc3ec99f9252c5ba6870bd07b1eb5501d0e08d017c684f9d6ca5d1b23d14893",
+    "nx_edit_sketch_curves": "6419e1e96d118677760988c4fdaa8e1060c7fefd8b2515414141b9438a7fd97a"
+  },
+  "recorded": "2026-12-25T17:59:55Z",
+  "passed": false,
+  "checks": 52,
+  "failed_checks": 13,
+  "steps": [
+    {
+      "index": 1,
+      "call": "nx_create_part",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 2,
+      "call": "nx_create_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 3,
+      "call": "nx_create_sketch_curves",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 4,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 7,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "unexpected error NX_VERSION_UNSUPPORTED",
+        "mutation_outcome: equals failed",
+        "data.constraints: missing",
+        "data.constraints.0.type: missing",
+        "data.constraints.0.residual: missing",
+        "data.constraints.1.type: missing",
+        "data.constraints.1.constraints: missing",
+        "data.constraints.2.type: missing"
+      ]
+    },
+    {
+      "index": 5,
+      "call": "nx_create_sketch_dimensions",
+      "setup": false,
+      "passed": true,
+      "checks": 9
+    },
+    {
+      "index": 6,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": false,
+      "checks": 7,
+      "failures": [
+        "data.curves.1.end: close failed (wanted [10,70], actual [25.0,70.0])",
+        "data.curves.2.start.1: close failed (wanted 93, actual 90.0)"
+      ]
+    },
+    {
+      "index": 7,
+      "call": "nx_create_sketch_copy",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 8,
+      "call": "nx_create_sketch_copy",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 9,
+      "call": "nx_edit_sketch_curves",
+      "setup": false,
+      "passed": true,
+      "checks": 7
+    },
+    {
+      "index": 10,
+      "call": "nx_create_sketch_constraints",
+      "setup": false,
+      "passed": false,
+      "checks": 3,
+      "error": {
+        "code": "NX_VERSION_UNSUPPORTED",
+        "category": "unavailable",
+        "member": "NXOpen.SketchDragGeometryBuilder.GetSolverStatus"
+      },
+      "failures": [
+        "error.category: equals failed",
+        "error.message: contains failed",
+        "mutation_outcome: equals failed"
+      ]
+    },
+    {
+      "index": 11,
+      "call": "nx_list_objects",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 12,
+      "call": "nx_get_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 13,
+      "call": "nx_create_sketch_corner",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 14,
+      "call": "nx_list_objects",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 15,
+      "call": "nx_get_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 16,
+      "call": "nx_edit_sketch_curves",
+      "setup": false,
+      "passed": true,
+      "checks": 4
+    },
+    {
+      "index": 17,
+      "call": "nx_list_objects",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    },
+    {
+      "index": 18,
+      "call": "nx_get_sketch",
+      "setup": false,
+      "passed": true,
+      "checks": 3
+    },
+    {
+      "index": 19,
+      "call": "nx_finish_sketch",
+      "setup": true,
+      "passed": true,
+      "checks": 0
+    }
+  ]
+}
