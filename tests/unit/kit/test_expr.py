@@ -169,6 +169,41 @@ def test_an_unknown_expression_name_suggests_the_closest_names():
     assert "Did you mean" not in plain.hint
 
 
+def test_an_expression_name_may_be_russian():
+    """Live NX 2306 creates, drives and resolves Cyrillic names like any other."""
+    from nx_mcp.core.types import Formula, convert_quantity
+    from tests.kit.kernel import services
+
+    nx = fake_nx()
+    svc = services(nx)
+    e = expr.create(nx.tx, "Длина", "120", "mm")
+    e.expression_value = 120.0
+    assert expr.evaluate(svc, "Длина", "length", "mm") == pytest.approx(120.0)
+    assert expr.NAME.fullmatch("Диаметр_отверстия_1") and expr.NAME.fullmatch("Приём")
+    assert not expr.NAME.fullmatch("1Длина") and not expr.NAME.fullmatch("Длина плиты")
+    half = convert_quantity("Длина/2", "length", "mm", evaluate=lambda *a, **k: 60.0)
+    assert isinstance(half, Formula) and half.formula == "Длина/2"
+
+
+def test_a_unit_is_known_by_its_journal_identifier_in_any_language():
+    """Live, Russian NX 2306: Name and Abbreviation are translated, the identifier is not."""
+    from types import SimpleNamespace as Unit
+
+    for name, short, fixed, want in (
+        ("Миллиметр", "мм", "MilliMeter", "mm"),
+        ("Дюйм.", "дюймы", "Inch", "in"),
+        ("Градусы", "°", "Degrees", "deg"),
+        ("Радианы", "rad", "Radian", "rad"),
+    ):
+        unit = Unit(Name=name, Abbreviation=short, JournalIdentifier=fixed)
+        assert expr.canonical_unit(unit) == fixed
+        assert expr.units(Unit(Units=unit)) == want
+    metre = Unit(Name="Метр", Abbreviation="м", JournalIdentifier="Meter")
+    assert expr.unit_scale(Unit(Units=metre)) == ("length", 1000.0)
+    newton = Unit(Name="Ньютон", Abbreviation="Н", JournalIdentifier="Newton")
+    assert expr.canonical_unit(newton) == "Newton"
+
+
 def test_localised_unit_names_are_the_same_units():
     """NX 2512 in German names units Millimeter and Grad: expressions in them bind."""
     from tests.kit.kernel import services

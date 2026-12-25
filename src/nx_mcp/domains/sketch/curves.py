@@ -35,6 +35,7 @@ from nx_mcp.core.types import (
     RefTo,
     SketchRef,
     Text,
+    expression_name,
     forbid_extra,
 )
 from nx_mcp.domains.sketch import common, undo
@@ -120,7 +121,7 @@ class _Slot(TypedDict):
     height: Annotated[float, Range(gt=0), Doc("Width across; end radius is height/2")]
 
 
-SlotName = Annotated[str, Text(64, r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")]
+SlotName = Annotated[str, Text(64, expression_name(64))]
 
 
 class SlotNames(TypedDict, total=False):

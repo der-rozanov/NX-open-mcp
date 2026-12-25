@@ -42,7 +42,7 @@ from nx_mcp.core.catalogue import restorer, tool
 from nx_mcp.core.errors import NXError, fail, native
 from nx_mcp.core.target import file_name
 from nx_mcp.core.tx import Tx
-from nx_mcp.core.types import Doc, Items, Name, Point3, Text, forbid_extra
+from nx_mcp.core.types import Doc, Items, Name, Point3, Text, expression_name, forbid_extra
 from nx_mcp.domains.assembly import common
 from nx_mcp.domains.assembly.common import ComponentId, ComponentRow
 from nx_mcp.kit import (
@@ -72,7 +72,7 @@ UNITS = {
     "in": ("length", expr.UNIT_SCALE["Inch"][1]), "deg": ("angle", 1.0),
     "rad": ("angle", expr.UNIT_SCALE["Radian"][1]),
 }  # fmt: skip
-_EXPRESSION_NAME = r"^[A-Za-z_][A-Za-z0-9_]{0,99}$"
+_EXPRESSION_NAME = expression_name(100)
 ExpressionName = Annotated[str, Text(100, _EXPRESSION_NAME)]
 
 

@@ -146,6 +146,22 @@ def test_a_coincident_constraint_that_overconstrains_is_dropped_again():
     assert sk.constraints == []
 
 
+def test_a_dimension_takes_a_russian_name():
+    nx = sketch_nx()
+    sk = nx.sketch(active=True)
+    line = nx.line(sk, (0, 0, 0), (40, 0, 0))
+    ok = _dimension(
+        nx, sk, {"kind": "length", "first": nx.cref(line), "value": 50, "name": "Длина_плиты"}
+    )
+    assert ok.ok, ok
+    assert ok.data["dimensions"][0]["expression"]["name"] == "Длина_плиты"
+    bad = _dimension(
+        nx, sk, {"kind": "length", "first": nx.cref(line), "value": 50, "name": "Длина плиты"}
+    )
+    assert bad.error["category"] == "invalid_argument"
+    assert "letters, digits" in bad.error["message"] and "А-Я" not in bad.error["message"]
+
+
 def test_relations_move_the_second_curve():
     nx = sketch_nx()
     sk = nx.sketch(active=True)

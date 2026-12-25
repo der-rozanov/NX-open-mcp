@@ -309,7 +309,7 @@ _NUMBER = r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?"
 _PERCENT = re.compile(r"^\s*(" + _NUMBER + r")\s*%\s*$")
 _TIMES = re.compile(r"^\s*(?:(" + _NUMBER + r")\s*[x×]|[x×]\s*(" + _NUMBER + r"))\s*$", re.I)
 _FACTOR_WORDS = frozenset({"factor", "scale", "zoom", "multiplier"})
-_NAME = re.compile(r"^\s*[A-Za-z_]\w*\s*$")
+_NAME = re.compile(r"^\s*[A-Za-zА-ёЁ_]\w*\s*$")
 
 
 def ratio_of(name, markers) -> Ratio | None:
@@ -1091,6 +1091,8 @@ def _format_message(value: str, markers) -> str:
 
 # The characters of a regular-expression class, in words ("A-Z" -> letters).
 _CLASS_WORDS = (
+    ("A-Za-zА-ёЁ0-9", "letters, digits"),
+    ("A-Za-zА-ёЁ", "letters"),
     ("A-Za-z0-9", "letters, digits"),
     ("A-Za-z", "letters"),
     ("a-zA-Z", "letters"),

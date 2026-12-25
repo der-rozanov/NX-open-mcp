@@ -34,13 +34,22 @@ from typing import Annotated, Literal, TypedDict
 from nx_mcp.core.catalogue import hooks, restorer, tool
 from nx_mcp.core.errors import NXError, counted, fail, native
 from nx_mcp.core.tx import Tx
-from nx_mcp.core.types import MM_PER_IN, Doc, FeatureRef, Items, Pose, Text, forbid_extra
+from nx_mcp.core.types import (
+    MM_PER_IN,
+    Doc,
+    FeatureRef,
+    Items,
+    Pose,
+    Text,
+    expression_name,
+    forbid_extra,
+)
 from nx_mcp.kit import args, builders, deform, expr, readback, result
 from nx_mcp.kit import features as kfeatures
 from nx_mcp.kit import sketch as ksketch
 
 ExpressionName = Annotated[
-    str, Text(100, r"^[A-Za-z_][A-Za-z0-9_]{0,99}$"), Doc("Expression name (case-sensitive)")
+    str, Text(100, expression_name(100)), Doc("Expression name (case-sensitive)")
 ]
 Formula = Annotated[
     float | Annotated[str, Text(4096)], Doc("NX formula ('p3*2', '25'), a number, or '10 mm'")
@@ -1457,7 +1466,7 @@ FORMULA_WORDS = frozenset((
     "rad", "round", "sgn", "sin", "sinh", "sqrt", "tan", "tanh", "true", "false", "and", "or",
     "not", "xor", "arccos", "arcsin", "arctan",
 ))  # fmt: skip
-_IDENTIFIER = re.compile(r"(?<![\w.])[A-Za-z_]\w*")
+_IDENTIFIER = re.compile(r"(?<![\w.])[A-Za-zА-ёЁ_]\w*")
 
 
 def _name_missing(tx, error, name, formula) -> None:

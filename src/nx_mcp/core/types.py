@@ -290,6 +290,16 @@ SHEET_HINTS = (SheetPoint, SheetLength)
 SHEET_KINDS = frozenset(
     {"drawing_sheet", "drawing_view", "annotation", "dimension", "drawing_table"}
 )
+# Expression names: Latin or Russian letters (live NX 2306: a Cyrillic name is created, used
+# in formulas and driven like any other).
+LETTERS = "A-Za-zА-ёЁ"
+
+
+def expression_name(limit: int) -> str:
+    """The pattern of an expression name of up to ``limit`` characters."""
+    return rf"^[{LETTERS}_][{LETTERS}0-9_]{{0,{limit - 1}}}$"
+
+
 Name = Annotated[str, Text(64, r"^[A-Za-z0-9_][A-Za-z0-9_ .\-]{0,63}$"), Doc("Object name")]
 # A page offset. Gate 1 bounds it; listings leave the bound out (no agent reaches it, so
 # it would only spend characters in every paged tool's schema).
@@ -568,7 +578,7 @@ _PLAIN = re.compile(r"^\s*" + _NUMBER + r"\s*$")
 # A number followed by a word: a unit string, of a unit this dimension does not take.
 _UNIT_LIKE = re.compile(r"^\s*" + _NUMBER + r"\s*[A-Za-z]+\s*$")
 _TOKEN = re.compile(
-    r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)|([A-Za-z_]\w*)|(.))"
+    r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)|([A-Za-zА-ёЁ_]\w*)|(.))"
 )
 _OPERATORS = "+-*/^"
 UNIT_WORDS = frozenset(

@@ -45,7 +45,9 @@ SAME = 1e-9  # relative: a variant whose size and volume equal the source's
 # Failures of the call, not of one variant.
 FATAL = ("NX_CANCELLED", "NX_RESTORE_FAILED", "NX_ROLLBACK_FAILED")
 # A table column: an expression name, with an optional unit ("length [mm]", "length (mm)").
-HEADER = re.compile(r"^\s*([A-Za-z_][A-Za-z0-9_]{0,99})\s*(?:[\[(]\s*([A-Za-z]+)\s*[\])])?\s*$")
+HEADER = re.compile(
+    r"^\s*([A-Za-zА-ёЁ_][A-Za-zА-ёЁ0-9_]{0,99})\s*(?:[\[(]\s*([A-Za-z]+)\s*[\])])?\s*$"
+)
 DECIMAL_COMMA = re.compile(r"^([-+]?\d+),(\d+)(\s*[A-Za-z]*)$")
 TABLE_HINT = (
     "First line: name, then one expression name per column (a unit may follow: length [mm]); "

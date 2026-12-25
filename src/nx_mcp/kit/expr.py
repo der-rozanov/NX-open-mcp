@@ -18,10 +18,10 @@ import contextlib
 import re
 
 from nx_mcp.core.errors import NXError, fail, native, nearest
-from nx_mcp.core.types import MM_PER_IN
+from nx_mcp.core.types import MM_PER_IN, expression_name
 
 UNIT_NAMES = {"mm": "MilliMeter", "in": "Inch", "deg": "Degrees", "rad": "Radian", "unitless": None}
-NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,99}")
+NAME = re.compile(expression_name(100))
 MAX_FORMULA = 4096
 # NX 2406 "Dimension error": an expression of the wrong dimension (angle on a length).
 DIMENSION_ERROR = 3270081
@@ -395,9 +395,14 @@ def drive(expression, value, integer: bool = False):
 
 def canonical_unit(unit) -> str | None:
     """The NX 2406 English name (a ``UNIT_SCALE`` key) of an NX ``Unit``, also when NX
-    shows unit names localised (``Millimeter``, ``Grad``): by name, then abbreviation."""
+    shows unit names localised (``Millimeter``, ``Grad``): by its journal identifier,
+    which no language changes (live, Russian NX 2306: Name ``Миллиметр``, JournalIdentifier
+    ``MilliMeter``), then by name and abbreviation."""
     if not unit:
         return None
+    fixed = unit_identifier(unit)
+    if fixed in UNIT_SCALE:
+        return fixed
     for attr in ("Name", "Abbreviation"):
         text = str(getattr(unit, attr, "") or "").strip()
         if text in UNIT_SCALE:
@@ -405,7 +410,13 @@ def canonical_unit(unit) -> str | None:
         alias = _UNIT_ALIASES.get(text.casefold())
         if alias:
             return alias
-    return str(getattr(unit, "Name", "") or "") or None
+    return fixed or str(getattr(unit, "Name", "") or "") or None
+
+
+def unit_identifier(unit) -> str:
+    """The language-independent name of an NX ``Unit`` (``Newton``), "" when it has none."""
+    text = getattr(unit, "JournalIdentifier", None)
+    return text.strip() if isinstance(text, str) else ""
 
 
 def canonical_name(text) -> str:

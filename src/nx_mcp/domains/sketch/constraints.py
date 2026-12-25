@@ -52,6 +52,7 @@ from nx_mcp.core.types import (
     SketchRef,
     Text,
     convert_quantity,
+    expression_name,
     forbid_extra,
 )
 from nx_mcp.domains.sketch import common, undo
@@ -931,9 +932,7 @@ DIM_KINDS = (
 # A number in part units (degrees for angle), a unit string ('40 mm', '1.5 in', '30 deg')
 # or an NX expression name or formula ('width/2'), which keeps the dimension driven by it.
 Value = Annotated[float | Annotated[str, Text(40)], Doc("Part units, '40 mm' or a formula")]
-ExpName = Annotated[
-    str, Text(64, r"^[A-Za-z_][A-Za-z0-9_]{0,63}$"), Doc("Name of its expression, e.g. width")
-]
+ExpName = Annotated[str, Text(64, expression_name(64)), Doc("Name of its expression, e.g. width")]
 
 
 class _DimKind(TypedDict):
@@ -1326,7 +1325,7 @@ def _value(tx, kind, value, field):
         )
 
 
-_WORD = re.compile(r"(?<![\w.])[A-Za-z_]\w*")
+_WORD = re.compile(r"(?<![\w.])[A-Za-zА-ёЁ_]\w*")
 
 
 def _names_earlier(items, i) -> bool:

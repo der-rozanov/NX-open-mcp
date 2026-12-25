@@ -23,11 +23,11 @@ from nx_mcp.core import target as targets
 from nx_mcp.core.catalogue import tool
 from nx_mcp.core.errors import fail, native
 from nx_mcp.core.tx import Tx
-from nx_mcp.core.types import Doc, Items, Text, forbid_extra
+from nx_mcp.core.types import Doc, Items, Text, expression_name, forbid_extra
 from nx_mcp.kit import builders, expr, model, parts, readback, result
 
 MAX_LINKS = 50
-_EXPRESSION_NAME = r"^[A-Za-z_][A-Za-z0-9_]{0,99}$"
+_EXPRESSION_NAME = expression_name(100)
 ExpressionName = Annotated[str, Text(100, _EXPRESSION_NAME)]
 
 

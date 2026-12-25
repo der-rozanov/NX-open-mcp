@@ -37,7 +37,7 @@ from nx_mcp.kit import args, builders, curve, expr, geom, readback, units
 
 AXES = ("x", "y", "z")
 PARAMETER = "t"
-IDENTIFIER = re.compile(r"(?<![\w.])[A-Za-z_]\w*")
+IDENTIFIER = re.compile(r"(?<![\w.])[A-Za-zА-ёЁ_]\w*")
 CONSTANTS = ("pi", "PI", "Pi")
 
 
