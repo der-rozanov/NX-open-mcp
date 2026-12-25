@@ -27,13 +27,11 @@ htmlcov/
 /PLAN.md
 /TODO.md
 /NOTES.md
-/docs/design/
-/docs/development.md
 /docs/internal/
 
-# Instructions and settings for coding agents
-.claude/
-CLAUDE.md
+# Personal settings of coding agents (.claude/CLAUDE.md is shared)
+.claude/*
+!.claude/CLAUDE.md
 CLAUDE.local.md
 GEMINI.md
 .cursor/
