@@ -1,7 +1,18 @@
 import runpy
 import sys
 
+import pytest
+
 from nx_mcp import nx_setup
+
+
+@pytest.fixture(autouse=True)
+def _no_real_user_env(monkeypatch):
+    """prepare() stores the workspace in the Windows user environment: never the real one."""
+    env = {}
+    monkeypatch.setattr(nx_setup, "_get_user_env", env.get)
+    monkeypatch.setattr(nx_setup, "_set_user_env", env.__setitem__)
+    monkeypatch.setattr(nx_setup, "_delete_user_env", env.pop)
 
 
 def test_prepare_writes_a_start_journal_for_this_installation(tmp_path):
