@@ -86,9 +86,17 @@ def _delete_user_env(name: str) -> None:
 
 
 def ours(value: str | None) -> bool:
-    """Whether a ``UGII_*_DIR`` value points to an NXonaut ``nx_app`` folder."""
-    name = PureWindowsPath(str(value)).name  # also splits "\\" off Windows
-    return bool(value) and name == "nx_app" and "nxonaut" in str(value).lower()
+    """Whether a ``UGII_*_DIR`` value points to an ``nx_app`` folder of this project: by
+    our startup file in it, whatever the clone is called, or by the usual folder names
+    when that installation is gone (moved or removed)."""
+    if not value or PureWindowsPath(value).name != "nx_app":  # splits "\\" off Windows too
+        return False
+    if any(name in value.lower() for name in ("nxonaut", "nx-open-mcp")):
+        return True
+    try:
+        return (Path(value) / "startup" / "nx_mcp_startup.py").is_file()
+    except OSError:
+        return False
 
 
 def _autostart(nx_app: Path) -> None:

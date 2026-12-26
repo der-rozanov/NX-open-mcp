@@ -68,6 +68,25 @@ def test_autostart_sets_the_user_dir(monkeypatch):
     assert env == {"UGII_USER_DIR": NX_APP}
 
 
+def test_our_folder_is_recognised_whatever_the_clone_is_called(tmp_path, monkeypatch):
+    clone = tmp_path / "my-clone" / "nx_app"
+    foreign = tmp_path / "company" / "nx_app"
+    foreign.mkdir(parents=True)
+    (clone / "startup").mkdir(parents=True)
+    (clone / "startup" / "nx_mcp_startup.py").write_text("", encoding="utf-8")
+    gone = r"C:\Old\NX-open-mcp\nx_app"
+    assert nx_setup.ours(str(clone))
+    assert nx_setup.ours(gone)
+    assert not nx_setup.ours(str(clone.parent))
+    assert not nx_setup.ours(None)
+
+    for old, expected in ((str(clone), NX_APP), (gone, NX_APP), (str(foreign), str(foreign))):
+        env = {"UGII_USER_DIR": old}
+        _fake_user_env(monkeypatch, env)
+        nx_setup._autostart(nx_setup.Path(NX_APP))
+        assert env == {"UGII_USER_DIR": expected}
+
+
 def test_autostart_keeps_the_group_dir_once_moved_there(monkeypatch):
     env = {"UGII_GROUP_DIR": r"C:\Old\nxonaut\nx_app", "UGII_USER_DIR": r"C:\Old\nxonaut\nx_app"}
     _fake_user_env(monkeypatch, env)
